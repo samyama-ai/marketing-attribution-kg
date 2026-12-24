@@ -80,6 +80,53 @@ Every figure below is read from the engine as it runs. Nothing here is asserted.
 | 8 quarters · 65 SKUs · 210 DMAs · 19,716 claims | 5 methods, 8 channels, 2 segments |
 | 15 planted findings | all present, asserted by [`data/verify_data_coverage.py`](data/verify_data_coverage.py) |
 
+## Schema
+
+<!-- schema:begin -->
+<!-- samyama schema marketing-attribution-kg.sgsnap | Samyama Graph v1.20.0 | sha256 b9876c3ad259595fe372c671908eb6cfa6f9e11aefd770ff7cafed0570806316 | 2026-12-24 -->
+```mermaid
+graph LR
+    Channel["Channel<br/>8"]
+    Claim["Claim<br/>19716"]
+    Dataset["Dataset<br/>10"]
+    Decision["Decision<br/>2"]
+    GeoTest["GeoTest<br/>2"]
+    Market["Market<br/>210"]
+    Method["Method<br/>5"]
+    PLLine["PLLine<br/>8"]
+    Period["Period<br/>8"]
+    PlanningCycle["PlanningCycle<br/>2"]
+    Product["Product<br/>65"]
+    Run["Run<br/>41"]
+    Segment["Segment<br/>2"]
+    Source["Source<br/>4"]
+    Spend["Spend<br/>16"]
+    Study["Study<br/>3"]
+    Claim -->|"ABOUT (19716)"| Channel
+    Claim -->|"ABOUT (10080)"| Market
+    Claim -->|"ABOUT (9365)"| Product
+    Claim -->|"ABOUT (3)"| Segment
+    Claim -->|"FOR (19716)"| Period
+    Claim -->|"SUPERSEDES (1)"| Claim
+    Dataset -->|"DERIVED_FROM (7)"| Dataset
+    Dataset -->|"EXTRACTED_FROM (3)"| Source
+    Decision -->|"ABOUT (2)"| Channel
+    Decision -->|"CITED (2)"| Claim
+    Decision -->|"FOR_CYCLE (2)"| PlanningCycle
+    Method -->|"EXECUTED_AS (41)"| Run
+    PLLine -->|"BOOKED_FROM (8)"| Claim
+    PLLine -->|"FOR (8)"| Period
+    Period -->|"IN_CYCLE (2)"| PlanningCycle
+    Run -->|"CONSUMED (40)"| Dataset
+    Run -->|"EXECUTED_TEST (2)"| GeoTest
+    Run -->|"PRODUCED (19716)"| Claim
+    Spend -->|"FOR (16)"| Period
+    Spend -->|"ON (16)"| Channel
+    Study -->|"COMMISSIONED (3)"| Run
+    Study -->|"DUE_FOR (3)"| PlanningCycle
+```
+<!-- schema:end -->
+
 ## What is loaded
 
 **20,102 nodes across 16 labels.** Read back out of the engine by `python -m etl.probe_readme --record`, which [`tests/test_readme.py`](tests/test_readme.py) holds this page to.
