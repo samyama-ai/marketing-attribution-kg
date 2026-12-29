@@ -177,3 +177,11 @@ python -m pytest tests/ -q
 
 Apache-2.0, in [`LICENSE`](LICENSE). The generated data carries no third-party
 licence, because there is no third-party data in it.
+
+### Licence analysis
+
+| Part | Licence | What it allows |
+|---|---|---|
+| Code (`etl/`, `queries/`, `app/`, `mcp_server/`, `tests/`) | Apache-2.0 | commercial use, modification and redistribution, provided the licence and copyright notices are kept and changed files say so ([Apache-2.0, section 4](https://www.apache.org/licenses/LICENSE-2.0)); no share-alike |
+| Generator and the data it writes (`data/generate.py`, `data/world.py`, the CSVs under `data/csv/`, the loaded graph) | Apache-2.0, the same licence | the same terms |
+| Upstream data | none | nothing is downloaded: the four `Source` nodes (`SOURCES` in `data/world.py`) are invented system names, and the 210 markets are numbered placeholders (`DMA-500` onwards), not a real market list, so no third-party licence, attribution or redistribution terms apply |
